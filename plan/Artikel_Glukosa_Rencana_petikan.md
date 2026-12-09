@@ -17,7 +17,10 @@ step 19 and its code were committed and before any of its readings or statistics
 step 19 with the same eligibility rule for both groups; it was recorded with its code after the step 19 results and
 before its own run, and is marked PASCA-HASIL. Step 21 tests ECG-FM fine-tuning labels that are off the ceiling and
 is declared the last analysis of the membership effect; version 1.5.0 is released after step 21 and its code were
-committed and before any model was scored on its tasks. Each step was recorded
+committed and before any model was scored on its tasks. Step 22 lifts the stopping rule of step 21 once, for four
+checks computed from stored outputs that could weaken the conclusion; it was recorded with its code after the step 21
+results and before its own run, is marked PASCA-HASIL, and is released with its code in version 1.7.0. Each step was
+recorded
 in a dated commit of the authors' private working repository; the bold **Hasil N** paragraphs inside a step were
 appended after the corresponding run. "Telaah internal N" is the authors' N-th internal pre-submission review. Sections
 on journal choice, manuscript outline and internal review are omitted. File names `Hasil_Glukosa_N.md` refer to
@@ -698,8 +701,45 @@ on journal choice, manuscript outline and internal review are omitted. File name
    memutuskan lain di sini.
    **telaah internal 15 (28 Nov): kritis: batas diperluas ke tolok ukur lain [3] padahal subset luar kohort 0,045.** Revisi
    putaran 2 (a203957): perluasan dibuang, 0,045 dinyatakan (Tabel S21), batas per tugas, Metode 2.10–2.14 ke S5,
-   judul pilihan penulis. Penerima surel diisi dari README repo ECG-FM (28 Nov); penulis yang mengirim.
+   judul pilihan penulis. Penerima surel diisi dari README repo ECG-FM; surel DIKIRIM penulis 28 Nov 2026, tanggal diisi di 4.2.
    **telaah internal 16 (28 Nov): NOT READY, Major revision, editor send_to_review, median signifikansi 2 (tiga panel
    berturut), tanpa kritis.** Konsensus menuntut uji berpasangan infark, heterogenitas subset, keseimbangan M2/subset
    dan selang valid − test (methods X1/X4, devil's advocate X6/X7): semuanya dilarang 21(g); membukanya keputusan
    penulis yang ditulis di sini, berlabel pasca-hasil deskriptif dari keluaran tersimpan.
+
+22. **Diagnostik pemalsuan (dicatat 28 Nov 2026, sebelum dijalankan; PASCA-HASIL, deskriptif).** Hanya pemeriksaan yang
+   bisa melemahkan klaim, dari keluaran tersimpan: prediksi di luar lipatan replikasi (`prediksi_b20261120`, langkah 15
+   dan 21), skor kesesuaian segmen langkah 16–20, dan usia/jenis kelamin dari berkas kohort. Tidak ada tugas, model,
+   aturan kelayakan, skor keanggotaan, atau lipatan baru. Bootstrap 2.000, benih 20261120, selang kuantil 95 %.
+   (a) **Heterogenitas subset.** Replikasi dibagi pasien kohort (komplemen) dan pasien tanpa EKG di kohort (subset;
+   kedua strata pasien terpisah). Per strata: DiD ECG-FM pretrained dan fine-tuned lawan ECG-JEPA untuk rerata empat
+   pernyataan berlabel, LVH, rerata keluarga lepas plafon (infark, mutu data buruk), dan kedua tugas itu sendiri;
+   bootstrap bergugus pasien per strata. Kontras subset − komplemen = selisih ulangan kedua strata (bootstrap
+   berstrata). Akibat: selang kontras rerata keluarga lepas plafon (pretrained) tidak memuat 0 → batas utama di
+   abstrak dan Kesimpulan dibatasi ke pasien kohort (batas komplemen), subset dilaporkan sebagai heterogenitas tak
+   terjelaskan; memuat 0 → batas gabungan tetap, "heterogenitas tidak terdeteksi" dilaporkan dengan selangnya, batas
+   komplemen ditambahkan. Kontras rerata empat pernyataan dibaca dengan aturan yang sama untuk batas dekat plafon.
+   (b) **Kontras berpasangan dua paparan.** L = DiD fine-tuned − DiD pretrained pada infark, mutu data buruk, dan
+   rerata keluarga (replikasi gabungan, ulangan yang sama dengan langkah 21). Batas bawah L > 0 → kedua paparan
+   terpisah pada tugas itu; selain itu "tidak terpisah" dengan selang L.
+   (c) **Keseimbangan.** (i) Sampel cek keanggotaan M2 (satu rekaman per pasien, langkah 16): SMD usia (rerata usia
+   pasangan kohort per pasien) dan laki-laki, dilihat − tidak dilihat, untuk pasien yang ada di kohort, dengan
+   cakupannya. (ii) Subset dan komplemen: SMD dilihat − tidak dilihat untuk denyut, durasi QRS, rekaman per pasien,
+   prevalensi tujuh tugas; usia dan laki-laki hanya di komplemen (subset tidak punya data kohort). Akibat: |SMD| ≥ 0,1
+   pada usia/laki-laki M2 → naskah menyebut M2 mungkin terkacaukan oleh kovariat itu; |SMD| ≥ 0,1 di subset →
+   kecenderungan positif subset bisa mencerminkan ketidakseimbangan.
+   (d) **Kontrol negatif di dalam tidak dilihat.** SMD kesesuaian segmen `valid` − `test` (penyebut gabungan keduanya)
+   untuk ECG-FM, ECG-JEPA dan ECGFounder pada tiga himpunan: cek keanggotaan, segar, segar layak; bootstrap atas unit.
+   Akibat: selang ECG-FM tidak memuat 0 di suatu himpunan sedangkan kedua model bersih memuat 0 → jejak pendukung daftar
+   ikut berbeda antarbagian tak terlatih; abstrak dan Kesimpulan melemahkan dukungan daftar. Model bersih juga tidak
+   memuat 0 → beda undian bersama, dicatat. Semua memuat 0 → kalimat "unexplained" di 3.9 diganti selangnya.
+   (e) **Proses:** rencana dan kode dikomit sebelum jalan; satu jalan per skrip; hasil ke `Hasil_Glukosa_24.md`.
+   Aturan berhenti 21(g) tetap berlaku untuk semua selain (a)–(d).
+   **Hasil 24 (28 Nov):** (a) kontras lepas plafon pretrained 0,0232 [−0,0021; 0,0491] memuat 0 → batas gabungan
+   tetap, heterogenitas tak terdeteksi, batas komplemen 0,0054 (lepas plafon) / 0,0013 (empat pernyataan); LVH
+   subset − kohort terdeteksi di kedua checkpoint (0,026 / 0,019), deskriptif. (b) L terpisah: keluarga 0,0258
+   [0,0180; 0,0332], infark 0,0056 [0,0006; 0,0107], mutu 0,0460 [0,0314; 0,0594]. (c) semua |SMD| < 0,1 (M2 usia
+   0,001, laki-laki −0,015, cakupan 73 %; subset ≤ 0,037). (d) cek keanggotaan semua memuat 0; segar: ketiga encoder
+   tidak memuat 0, selisih ECG-FM − bersih memuat 0 → beda undian bersama. Jalan pertama (a)–(b) dimatikan host
+   karena RAM habis; skrip diubah membaca prediksi tersimpan (2d14cf8), jalan kedua mengulang (a) identik. Naskah
+   disunting menurut akibat (a)–(d) (1575060).

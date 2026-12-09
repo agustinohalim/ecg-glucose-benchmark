@@ -9,12 +9,12 @@ abstract: >-
   pre-registered confirmatory replication on recordings outside the cohort, a direct membership check, and a
   pre-registered continued-pretraining positive control, and a pre-registered calibrated audit with a placebo on
   clean models, and a pre-registered fresh-data placebo with dataset inference, its post hoc re-reading with equal eligibility, and a
-  pre-registered test on off-ceiling labels, with its result. No data from the credentialed
+  pre-registered test on off-ceiling labels, with its result, and post hoc checks from stored outputs. No data from the credentialed
   dataset are included.
 type: software
 license: MIT
-version: 1.6.0
-date-released: "2026-11-28"
+version: 1.7.0
+date-released: "2026-12-09"
 authors:
   - given-names: Agustino
     family-names: Halim

@@ -18,7 +18,7 @@ PANEL = [("(a) Near the ceiling (rule R2)", "Hasil_Glukosa_17.md",
           [("Fibrilasi atrium", "Atrial fibrillation"), ("LBBB", "LBBB"), ("RBBB", "RBBB"),
            ("AV blok derajat 1", "First-degree AV block"), ("Rerata empat tugas berlabel", "Mean, four labeled")],
           [(0.002, ":", "R2 threshold")]),
-         ("(b) Off the ceiling (rules G21, H21)", "Hasil_Glukosa_23.md",
+         ("(b) Off the ceiling (family mean)", "Hasil_Glukosa_23.md",
           [("infark", "Infarction"), ("mutu", "Poor data quality"), ("Rerata keluarga utama", "Mean, family")],
           [(0.01, "--", "margin ε")])]
 

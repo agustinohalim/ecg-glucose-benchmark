@@ -96,10 +96,19 @@ looked at; both are reproduced in `plan/Artikel_Glukosa_Rencana_petikan.md`:
   infarction and poor data quality formed the family, G21 passed and H21 read below the margin
   (`notes/Hasil_Glukosa_23.md`). As fixed in step 21, no further analysis of the membership effect or of the split
   list follows; the readings of patients with no ECG in the glucose cohort in that note are descriptive.
+- **Checks from stored outputs** (plan step 22, 28 November 2026, recorded with its code after the step 21 results and
+  before its own run; post hoc, descriptive): the stopping rule of step 21 was lifted once for four checks that could
+  weaken the conclusion, computed only from stored out-of-fold predictions, segment-agreement scores and the cohort
+  file, with no new task, model, fold or membership score: (a) heterogeneity of the DiD between cohort patients and
+  patients with no ECG in the cohort; (b) the paired contrast of the fine-tuned and pretrained DiDs on the off-ceiling
+  tasks; (c) covariate balance of the membership-check sample and of both strata; (d) the `valid` − `test` difference
+  in segment agreement as a negative control inside the unseen group. Run once (`notes/Hasil_Glukosa_24.md`). Version
+  1.7.0 releases this code and note; no further analysis of the membership effect or of the split list follows.
 
 Analyses recorded after the results they respond to (`Hasil_Glukosa_9.md`, `Hasil_Glukosa_10.md`, `Hasil_Glukosa_12.md`,
 `Hasil_Glukosa_14.md` to `Hasil_Glukosa_16.md`, plan steps 10, 12, 13 and 14, the per-model LVH gaps of step 16f in
-`Hasil_Glukosa_18.md`, the re-reading of plan step 20 in `Hasil_Glukosa_22.md`, and the ICU analysis in
+`Hasil_Glukosa_18.md`, the re-reading of plan step 20 in `Hasil_Glukosa_22.md`, the checks of plan step 22 in
+`Hasil_Glukosa_24.md`, and the ICU analysis in
 `Hasil_Glukosa_2.md`) are marked as post hoc and descriptive in their
 notes.
 
@@ -159,11 +168,14 @@ on GPU is not bit-reproducible (VALIDATION AUROC moved by up to 0.015 between ru
 - `glukosa_audit2/` — step 19: fresh units and the ECG-FM readings, original and permuted, plus the same-mask losses
   (`jalankan_fm_segar.py`, with `unit_segar.py` and `penilai_fm.py`), segment agreement of the clean models on the
   fresh units (`jalankan_bersih_segar.py`), then the verdicts (`uji_audit2.py`, with `statistik_audit2.py`). Step 20
-  re-reads them with equal eligibility (`uji_kelayakan_sama.py`, with `kelayakan_sama.py`; `Hasil_22`).
+  re-reads them with equal eligibility (`uji_kelayakan_sama.py`, with `kelayakan_sama.py`; `Hasil_22`). Step 22d,
+  the `valid` − `test` negative control (`kontrol_valid_test.py`; `Hasil_24`).
 - `glukosa_lepas_plafon/` — step 21: pattern labels and their fidelity check (`siapkan_lepas_plafon.py`, with
   `tugas_lepas_plafon.py`), then the verdicts (`jalankan_lepas_plafon.py`; `Hasil_23`); the figure of the manuscript,
-  near and off the ceiling on one scale (`gambar_lepas_plafon.py`, which reads `Hasil_17` and `Hasil_23` only).
-- `notes/` — the working notes `Hasil_Glukosa_0.md` to `Hasil_Glukosa_23.md`, in which every number of the manuscript
+  near and off the ceiling on one scale (`gambar_lepas_plafon.py`, which reads `Hasil_17` and `Hasil_23` only). Step
+  22a–c from stored outputs: heterogeneity and paired contrast (`diagnostik_did.py`, with `prediksi_tersimpan.py`) and
+  balance (`keseimbangan_diagnostik.py`; both `Hasil_24`).
+- `notes/` — the working notes `Hasil_Glukosa_0.md` to `Hasil_Glukosa_24.md`, in which every number of the manuscript
   was recorded with the copied script output.
 - `plan/` — the excerpt of the analysis plan described above.
 
